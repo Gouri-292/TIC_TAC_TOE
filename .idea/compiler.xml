@@ -12,7 +12,7 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="TIC_TAC_TOE" options="-parameters" />
+      <module name="TIC_TAC_TOE" options="-parameters --add-modules jdk.internal.le --add-exports jdk.internal.le/jdk.internal.org.jline.reader.impl=ALL-UNNAMED" />
     </option>
   </component>
 </project>

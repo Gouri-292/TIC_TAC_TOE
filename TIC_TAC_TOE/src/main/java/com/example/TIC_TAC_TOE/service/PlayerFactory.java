@@ -18,4 +18,11 @@ public class PlayerFactory {
         }
         return new Player(name, symbol);
     }
+//    public Player createPlayer(String name, Symbol symbol) {
+//        if (symbol == null) {
+//            throw new IllegalArgumentException("Symbol cannot be null");
+//        }
+//
+//        return new Player(name, symbol);
+    }
 }

@@ -61,4 +61,16 @@ public class Move {
         return "Move{id=" + id + ", row=" + row +
                 ", col=" + col + ", symbol=" + symbol + "}";
     }
+
+    @ManyToOne
+    @JoinColumn(name = "player_id", nullable = false)
+    private Player player;
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
 }

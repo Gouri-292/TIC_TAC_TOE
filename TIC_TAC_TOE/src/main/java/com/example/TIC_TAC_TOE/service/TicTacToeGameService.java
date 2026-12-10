@@ -16,14 +16,17 @@ public class TicTacToeGameService {
     private List<GameListener> listeners;
     private boolean gameOver;
 
-    public TicTacToeGameService(Board board, List<Player> players,
-                         List<WinningStrategy> winningStrategies) {
+    public TicTacToeGameService(Board board, List<Player> players) {
         this.board = board;
         this.players = players;
-        this.winningStrategies = winningStrategies;
         this.listeners = new ArrayList<>();
         this.currentPlayerIndex = 0;
         this.gameOver = false;
+
+        winningStrategies = new ArrayList<>();
+        winningStrategies.add(new RowWinStrategy());
+        winningStrategies.add(new ColumnWinStrategy());
+        winningStrategies.add(new DiagonalWinStrategy());
     }
 
     public boolean makeMove(int row, int col) {

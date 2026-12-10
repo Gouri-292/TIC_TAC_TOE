@@ -1,12 +1,18 @@
 package com.example.TIC_TAC_TOE.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "players")
 public class Player {
-@Id
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String name;
+
+    @Enumerated(EnumType.STRING)
     private Symbol symbol;
 
     public Player() {
@@ -15,6 +21,10 @@ public class Player {
     public Player(String name, Symbol symbol) {
         this.name = name;
         this.symbol = symbol;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getName() {
@@ -35,6 +45,7 @@ public class Player {
 
     @Override
     public String toString() {
-        return "Player{name='" + name + "', symbol=" + symbol + "}";
+        return "Player{id=" + id + ", name='" + name +
+                "', symbol=" + symbol + "}";
     }
 }
