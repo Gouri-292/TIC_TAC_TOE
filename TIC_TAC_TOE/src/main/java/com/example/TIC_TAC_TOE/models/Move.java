@@ -1,6 +1,7 @@
 package com.example.TIC_TAC_TOE.models;
 
 import jakarta.persistence.*;
+import com.example.TIC_TAC_TOE.models.Game;
 
 @Entity
 @Table(name = "moves")
@@ -72,5 +73,13 @@ public class Move {
 
     public void setPlayer(Player player) {
         this.player = player;
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "game_id", nullable = false)
+    private Game game;
+
+    public void setGame(Game game) {
+        this.game = game;
     }
 }

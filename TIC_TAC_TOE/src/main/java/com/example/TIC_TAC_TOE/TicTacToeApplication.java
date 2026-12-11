@@ -9,8 +9,6 @@ public class TicTacToeApplication {
 	public static void main(String[] args) {
 		DatabaseConfig.createDatabase();
 		SpringApplication.run(TicTacToeApplication.class, args);
-
-
 	}
-
 }
+

@@ -7,7 +7,7 @@ import com.example.TIC_TAC_TOE.models.Symbol;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TicTacToeGameService {
+public class TicTacToeGame {
 
     private Board board;
     private List<Player> players;
@@ -16,12 +16,18 @@ public class TicTacToeGameService {
     private List<GameListener> listeners;
     private boolean gameOver;
 
-    public TicTacToeGameService(Board board, List<Player> players) {
+    public TicTacToeGame(Board board, List<Player> players) {
+        this(board, players, 0, false);
+    }
+
+    public TicTacToeGame(Board board, List<Player> players,
+                         int currentPlayerIndex, boolean gameOver) {
         this.board = board;
         this.players = players;
+        this.currentPlayerIndex = currentPlayerIndex;
+        this.gameOver = gameOver;
+
         this.listeners = new ArrayList<>();
-        this.currentPlayerIndex = 0;
-        this.gameOver = false;
 
         winningStrategies = new ArrayList<>();
         winningStrategies.add(new RowWinStrategy());
@@ -71,11 +77,20 @@ public class TicTacToeGameService {
         listeners.add(listener);
     }
 
+    public Player getCurrentPlayer() {
+        return players.get(currentPlayerIndex);
+    }
+
+    public int getCurrentPlayerIndex() {
+        return currentPlayerIndex;
+    }
+
     public Board getBoard() {
         return board;
     }
 
     public boolean isGameOver() {
+
         return gameOver;
     }
 }
